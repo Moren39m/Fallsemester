@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>This is OURS – Brazil’s election, explained</title>
+<style>
+:root{--paper:#f1e9dc;--ink:#111;--red:#d0103a;--blue:#002d62;--yellow:#ffd200;--green:#009b3a;--mute:#5b544a;--card:#fbf6ec;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1b1814;--ink:#f4ecdf;--mute:#b5ab9b;--card:#26221c;--blue:#5b8de0}}
+:root[data-theme="dark"]{--paper:#1b1814;--ink:#f4ecdf;--mute:#b5ab9b;--card:#26221c;--blue:#5b8de0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;min-height:100vh}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ink);display:flex;gap:4px;overflow-x:auto;padding:8px 10px}
+nav::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:6}
+nav a{color:var(--paper);text-decoration:none;font-weight:800;text-transform:uppercase;font-size:.8rem;letter-spacing:.08em;padding:8px 14px;border-radius:99px;white-space:nowrap}
+nav a.on{background:var(--yellow);color:#111}
+main{max-width:1000px;margin:0 auto;padding:28px 5vw 60px}
+.v{display:none}.v.on{display:block;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+h1,h2{font-family:"Arial Black",Impact,sans-serif;text-transform:uppercase;line-height:.95;margin:0 0 .4em}
+h1{font-size:clamp(3rem,14vw,8rem)}h2{font-size:clamp(1.8rem,6vw,3.4rem)}
+p{font-size:1.15rem;line-height:1.45;max-width:36em}
+mark{background:var(--yellow);color:#111;padding:0 .2em}
+h1 mark{display:inline-block;padding:0 .08em .07em;line-height:.78;margin-top:.14em}
+h1{line-height:1}
+.kick{display:inline-block;background:var(--ink);color:var(--paper);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;padding:5px 10px;transform:rotate(-2deg);margin-bottom:12px}
+.src{font-size:.85rem;color:var(--mute)}
+button,.btn{font:inherit;font-weight:800;border:3px solid var(--ink);background:transparent;color:var(--ink);padding:10px 18px;margin:0 8px 8px 0;cursor:pointer;text-transform:uppercase;text-decoration:none;display:inline-block}
+button[aria-pressed="true"],button.sel{background:var(--ink);color:var(--paper)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{border:3px solid var(--ink);background:var(--card);padding:16px;box-shadow:6px 6px 0 var(--ink)}
+.card b{font-family:"Arial Black",sans-serif;display:block;margin-bottom:6px;font-size:1.2rem}
+.card p{margin:0;font-size:1rem}
+.hero{position:relative;overflow:hidden;padding:20px 0 140px}
+.stripes{position:absolute;left:-5vw;right:75px;bottom:10px;height:110px;background:repeating-linear-gradient(var(--red) 0 12.5%,transparent 12.5% 25%);animation:sw 1.2s .3s backwards}
+.circ{position:absolute;right:0;bottom:0;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#fff 0 1.6px,transparent 2.4px) 20px 25px/57px 61px,radial-gradient(circle,#fff 0 1px,transparent 1.8px) 5px 40px/37px 43px,radial-gradient(circle,#fff 0 2px,transparent 2.8px) 60px 10px/83px 79px,#001433;animation:sp 1.2s .8s backwards cubic-bezier(.2,1.4,.4,1)}
+@keyframes sw{from{transform:scaleX(0);transform-origin:left}}@keyframes sp{from{transform:scale(0) rotate(-180deg)}}
+.stat{font-family:"Arial Black",sans-serif;font-size:3rem;color:var(--red)}
+.track{height:46px;background:rgba(128,128,128,.25);margin:8px 0}
+.fill{height:100%;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-size:1.3rem}
+.lula{background:var(--red)}.flav{background:var(--green)}
+#dots{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;max-width:520px;margin:16px 0}
+#dots i{aspect-ratio:1;border-radius:50%;background:rgba(128,128,128,.3);transition:background .3s}
+.tl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.panel{min-height:150px;border:3px solid var(--ink);background:var(--card);padding:18px}
+.panel b{font-family:"Arial Black",sans-serif;font-size:1.6rem;color:var(--red)}
+.opt{display:block;width:100%;text-align:left;text-transform:none;font-weight:700;margin:8px 0}
+.opt.ok{background:var(--green);color:#fff;border-color:var(--green)}.opt.no{background:var(--red);color:#fff;border-color:var(--red)}
+.ticker{position:fixed;bottom:0;left:0;right:0;background:var(--ink);color:var(--paper);font-weight:800;font-size:.8rem;padding:5px 0 calc(5px + env(safe-area-inset-bottom,0px));white-space:nowrap;overflow:hidden}
+.ticker span{display:inline-block;padding-left:100%;animation:tk 40s linear infinite}@keyframes tk{to{transform:translateX(-100%)}}
+a.l{color:var(--red);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav id="nav"><a href="#home">Home</a><a href="#vote">The vote</a><a href="#timeline">Timeline</a><a href="#reach">Washington</a><a href="#quiz">Quiz</a><a href="#sources">Sources</a></nav>
+<main>
+
+<div class="v" id="home"><div class="hero"><span class="kick">Explainer · Brazil 2026</span>
+<h1>This is<br><mark>OURS</mark></h1><h2 style="text-transform:none;font-size:clamp(1.3rem,4vw,2.2rem)">The US president takes credit?</h2>
+<p>Brazil is South America’s biggest country and its largest economy. Its election became a test of Washington’s reach. Explore what happened.</p>
+<div class="stripes"></div><div class="circ"></div></div>
+<div class="card" style="margin:8px 0 24px;max-width:none"><span class="kick">From the original report · “From Brazil”</span><b style="font-size:1.6rem">The US president takes credit?</b><p style="max-width:none">This weekend, he will be hoping to add the greatest prize of all: Brazil, South America’s biggest country and its largest economy.</p><p style="max-width:none;margin-top:10px">Flávio Bolsonaro, son of the former far-right president Jair Bolsonaro, is neck and neck with the leftwing incumbent, Luiz Inácio Lula da Silva. If he wins, Trump wins – and the hemisphere really will be his.</p><p class="src" style="margin-top:10px">By Steven Bloomfield / The Guardian.</p></div>
+<div class="grid"><div class="card"><div class="stat" data-n="51.8">0</div><b>% for Lula in the runoff</b><p>Against 48.2% for Flávio Bolsonaro.</p></div>
+<div class="card"><div class="stat" data-n="4.4">0</div><b>million vote margin</b><p>Approximate.</p></div>
+<div class="card"><div class="stat" data-n="27">0</div><b>year sentence, Jair Bolsonaro</b><p>For attempting a coup.</p></div></div>
+<p><a class="btn" href="#vote">See the vote →</a><a class="btn" href="#quiz">Take the quiz</a></p></div>
+
+<div class="v" id="vote"><span class="kick">The vote</span><h2>Neck and neck… then a swing</h2>
+<div><button data-r="0" aria-pressed="true">Round 1 · 4 Oct</button><button data-r="1" aria-pressed="false">Runoff · 25 Oct</button></div>
+<div id="bars"></div><div id="dots" aria-label="100 dots, colored by vote share"></div>
+<p id="rt"></p><p class="src">Each dot is about 1% of votes cast. Round one had no majority winner, so the top two went to a runoff.</p></div>
+
+<div class="v" id="timeline"><span class="kick">After the vote</span><h2>Not the end of the story</h2>
+<p>Pick a date.</p><div class="tl" id="tl"></div><div class="panel" id="tp"></div>
+<p style="margin-top:12px"><button id="pv">← Prev</button><button id="nx">Next →</button></p></div>
+
+<div class="v" id="reach"><span class="kick">Washington</span><h2>“If he wins, Trump wins”</h2>
+<p>The original report argued a Flávio Bolsonaro win would hand Trump the hemisphere. Tap a card to see what the reporting shows.</p>
+<div class="grid" id="cards"></div></div>
+
+<div class="v" id="quiz"><span class="kick">Test yourself</span><h2>Quiz</h2><div id="qz"></div></div>
+
+<div class="v" id="sources"><span class="kick">Sources</span><h2>Where this comes from</h2>
+<p>Adapted from “This is OURS” by Steven Bloomfield / The Guardian, updated with later reporting. Figures are rounded and some details were still developing, so check current coverage.</p>
+<p><a class="l" href="https://aljazeera.com/news/2026/10/27/bolsonaros-party-accepts-result-after-trump-suggests-vote-was">Al Jazeera: party accepts result, Trump suggests vote was rigged</a><br>
+<a class="l" href="https://www.opb.org/article/2026/10/27/bolsonaros-party-accepts-lulas-win-as-its-candidate-vows-legal-challenge/">NPR via OPB: party accepts Lula’s win</a><br>
+<a class="l" href="https://www.wral.com/news/ap/9fc1f-fl-vio-bolsonaro-flees-brazil-through-argentina-en-route-to-ecuador-migration-authority-says/">AP via WRAL: Flávio Bolsonaro lands in Miami</a><br>
+<a class="l" href="https://www.axios.com/2026/10/26/brazil-election-results-bolsonaro-lula-trump">Axios: Lula beats Bolsonaro</a></p></div>
+</main>
+<div class="ticker"><span>BRAZIL RUNOFF 25 OCT 2026 · LULA 51.8% · FLÁVIO BOLSONARO 48.2% · LULA DUE TO TAKE OFFICE 5 JAN 2027 · BRAZIL RUNOFF 25 OCT 2026 · LULA 51.8% · FLÁVIO BOLSONARO 48.2%</span></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// router
+function route(){const h=(location.hash||'#home').slice(1);const id=$('#'+h)&&$('#'+h).classList.contains('v')?h:'home';
+$$('.v').forEach(v=>v.classList.toggle('on',v.id==id));$$('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+id));scrollTo(0,0);
+if(id=='home')count();if(id=='vote')setR(R);}
+addEventListener('hashchange',route);
+function count(){$$('.stat').forEach(n=>{const v=+n.dataset.n,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1400);n.textContent=p<1?(v*p).toFixed(v%1?1:0):v;if(p<1)requestAnimationFrame(f)})(t0)})}
+// vote
+const RD=[{t:'Flávio led round one with 47.03% to Lula’s 45.16%. Nobody cleared 50%.',a:['Flávio Bolsonaro (PL)',47.03,'flav'],b:['Lula (PT)',45.16,'lula']},
+{t:'Lula flipped it: about 51.8% to 48.2%, a margin of roughly 4.4 million votes.',a:['Lula (PT)',51.8,'lula'],b:['Flávio Bolsonaro (PL)',48.2,'flav']}];let R=0;
+function setR(r){R=r;const d=RD[r];$$('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==r));
+$('#bars').innerHTML=[d.a,d.b].map(x=>`<b>${x[0]}</b><div class="track"><div class="fill ${x[2]}" data-w="${x[1]}">${x[1]}%</div></div>`).join('');
+$('#rt').textContent=d.t;requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.fill').forEach(f=>f.style.width=f.dataset.w+'%')));
+const na=Math.round(d.a[1]),nb=Math.round(d.b[1]);$('#dots').innerHTML=Array.from({length:100},(_,i)=>`<i></i>`).join('');
+$$('#dots i').forEach((e,i)=>setTimeout(()=>e.style.background=i<na?`var(--${d.a[2]=='lula'?'red':'green'})`:i<na+nb?`var(--${d.b[2]=='lula'?'red':'green'})`:'',i*8))}
+$$('[data-r]').forEach(b=>b.onclick=()=>setR(+b.dataset.r));
+// timeline
+const T=[['Oct 25','Lula wins the runoff. Flávio Bolsonaro refuses to concede, citing a two-hour extension of voting ordered by the Supreme Court, and says he will seek to annul the result.'],
+['Oct 26–27','Trump suggests the vote was “rigged”. Bolsonaro’s Liberal Party acknowledges Lula’s victory, though Flávio himself had not formally conceded.'],
+['Oct 27','The US says it will grant visas to Flávio Bolsonaro and his family.'],
+['Oct 28','Flávio Bolsonaro and family land in Miami, echoing his father’s trip to Florida after the 2022 loss.'],
+['Jan 5, 2027','Lula is due to take office for his fourth term.']];let ti=0;
+$('#tl').innerHTML=T.map((e,i)=>`<button data-t="${i}">${e[0]}</button>`).join('');
+function setT(i){ti=(i+T.length)%T.length;$$('[data-t]').forEach(b=>b.classList.toggle('sel',b.dataset.t==ti));$('#tp').innerHTML=`<b>${T[ti][0]}</b><p>${T[ti][1]}</p>`}
+$$('[data-t]').forEach(b=>b.onclick=()=>setT(+b.dataset.t));$('#pv').onclick=()=>setT(ti-1);$('#nx').onclick=()=>setT(ti+1);setT(0);
+// reach
+const C=[['The ally','Flávio Bolsonaro visited the White House in May. Trump praised him publicly but never formally endorsed him.'],
+['The “rigged” claim','Trump suggested the vote was rigged. Bolsonaro’s own party acknowledged the result.'],
+['Refuge','The US said it would issue visas to Flávio and his family, who landed in Miami.'],
+['Two readings','Lula’s allies see a rejection of foreign pressure; opponents see a country that came within a few points of changing course.']];
+$('#cards').innerHTML=C.map(c=>`<div class="card" style="cursor:pointer"><b>${c[0]}</b><p data-h="${c[1]}">Tap to reveal</p></div>`).join('');
+$$('.card[style]').forEach(c=>c.onclick=()=>{const p=c.querySelector('p');p.textContent=p.textContent=='Tap to reveal'?p.dataset.h:'Tap to reveal'});
+// quiz
+const Q=[['Who led the first round?',['Lula','Flávio Bolsonaro'],1],['What share did Lula win in the runoff?',['About 45%','About 52%','About 60%'],1],
+['Why did Flávio refuse to concede?',['A recount in one state','A voting-hours extension','A foreign ruling'],1],['Where did Flávio fly on 28 October?',['Buenos Aires','Lisbon','Miami'],2],
+['How long is Jair Bolsonaro’s sentence?',['8 years','27 years','40 years'],1]];let qi=0,sc=0;
+function ask(){const q=Q[qi];if(!q){$('#qz').innerHTML=`<div class="stat">${sc}/${Q.length}</div><p>${sc>=4?'You’re up to speed!':'Revisit the timeline and try again.'}</p><button id="rs">Restart</button>`;$('#rs').onclick=()=>{qi=sc=0;ask()};return}
+$('#qz').innerHTML=`<p class="src">Question ${qi+1} of ${Q.length}</p><p><b>${q[0]}</b></p>`+q[1].map((o,i)=>`<button class="opt" data-o="${i}">${o}</button>`).join('');
+$$('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.o;if(k==q[2])sc++;$$('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.o==q[2])x.classList.add('ok');else if(x==b)x.classList.add('no')});setTimeout(()=>{qi++;ask()},1100)})}
+ask();route();
+</script></body></html>
